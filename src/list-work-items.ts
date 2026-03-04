@@ -42,13 +42,19 @@ const baseFields = [
   "System.IterationPath",
 ];
 
-const org = requiredEnv(["ORG_NAME", "ADO_ORG"]);
+const org = requiredEnv(["ORG_NAME", "ADO_ORG", "ADO_ORGANIZATION"]);
 const project = requiredEnv(["ADO_PROJECT", "PROJECT_NAME"]);
-const pat = requiredEnv(["ADO_PAT", "Jeff_PAT"]);
+const pat = requiredEnv(["ADO_PAT", "AZDO_PAT", "Jeff_PAT"]);
 const configuredTeam = firstEnv(["ADO_TEAM", "TEAM_NAME"]);
 const apiVersion = process.env.ADO_API_VERSION || "7.0";
 
 const base64Auth = Buffer.from(`:${pat}`).toString("base64");
+
+if (!process.env.ADO_PAT && !process.env.AZDO_PAT && process.env.Jeff_PAT) {
+  console.warn(
+    "Using legacy env var Jeff_PAT. Prefer ADO_PAT for shared project setup."
+  );
+}
 
 async function run() {
   const options = parseArgs(process.argv.slice(2));

@@ -20,7 +20,19 @@ npm install
 
 ## 2) Configure Environment
 
-Create a `.env` file in the project root:
+Copy `.env.example` to `.env`, then fill values:
+
+```bash
+cp .env.example .env
+```
+
+PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Create/update `.env` in the project root:
 
 ```env
 ORG_NAME=YourOrgName
@@ -34,10 +46,14 @@ ADO_API_VERSION=7.0
 
 Supported variable aliases:
 
-- Org: `ORG_NAME` or `ADO_ORG`
+- Org: `ORG_NAME`, `ADO_ORG`, or `ADO_ORGANIZATION`
 - Project: `ADO_PROJECT` or `PROJECT_NAME`
-- PAT: `ADO_PAT` or `Jeff_PAT`
+- PAT: `ADO_PAT` or `AZDO_PAT`
 - Team: `ADO_TEAM` or `TEAM_NAME`
+
+Legacy compatibility:
+
+- `Jeff_PAT` still works, but is deprecated and not recommended for shared setups.
 
 PAT guidance:
 
