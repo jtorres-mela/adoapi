@@ -5,6 +5,7 @@
   "scripts": {
     "start": "ts-node src/list-work-items.ts",
     "sprint": "ts-node src/list-work-items.ts --current-sprint",
+    "server": "ts-node src/server.ts",
     "build": "tsc",
     "test": "echo \"No automated tests\""
   },
